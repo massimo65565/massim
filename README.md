@@ -51,8 +51,15 @@ ngrok http 3000
 ```
 Tu URL será algo como `https://abcd-1234.ngrok-free.app`.
 
-**B) Para dejarlo funcionando 24/7**: súbelo a [Render](https://render.com), [Railway](https://railway.app) o similar
-(comando de inicio `npm start`) y añade allí las variables del `.env`.
+**B) Para dejarlo funcionando 24/7 en [Render](https://render.com)** (este repositorio ya incluye `render.yaml`):
+1. Crea una cuenta en Render con tu GitHub.
+2. **New + → Blueprint** → elige este repositorio → **Connect**.
+3. Rellena las variables que te pide (las mismas del `.env`) → **Apply**.
+4. Cuando termine, tu URL será algo como `https://whatsapp-chatbot-xxxx.onrender.com`.
+   Ábrela: debe decir "✅ Chatbot de WhatsApp funcionando".
+
+> En el plan gratuito, Render "duerme" el bot tras 15 min sin mensajes y el primer mensaje
+> después puede tardar ~1 minuto en contestarse. Con el plan Starter (de pago) responde siempre al instante.
 
 ## Paso 5 – Conectar el webhook
 En Meta → WhatsApp → **Configuración** → **Webhook** → Editar:

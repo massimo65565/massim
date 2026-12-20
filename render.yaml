@@ -1,0 +1,27 @@
+# Configuración para desplegar en Render (https://render.com) con "Blueprint".
+# Render te pedirá los valores marcados con sync: false al crear el servicio.
+services:
+  - type: web
+    name: whatsapp-chatbot
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: WHATSAPP_TOKEN
+        sync: false
+      - key: WHATSAPP_PHONE_NUMBER_ID
+        sync: false
+      - key: WHATSAPP_VERIFY_TOKEN
+        sync: false
+      - key: WHATSAPP_APP_SECRET
+        sync: false
+      - key: BOT_NAME
+        value: Asistente
+      - key: BUSINESS_INFO
+        sync: false
+      - key: DRY_RUN
+        value: "false"
